@@ -184,8 +184,8 @@ const KNOWLEDGE_GRAPH_DATA: {
       {
         label: 'Helm Charts',
         metric: 'Declarative Releases',
-        description: 'Parameterized environment deployments with Helm charts and HashiCorp Vault automated secrets injection.',
-        tags: ['Helm 3', 'HashiCorp Vault', 'Secrets Management'],
+        description: 'Parameterized environment deployments with Helm charts and Infisical automated secrets injection.',
+        tags: ['Helm 3', 'Infisical', 'Secrets Management'],
       },
       {
         label: 'GitLab CI Approval Gates',

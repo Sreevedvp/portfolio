@@ -13,6 +13,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenContact }) => (
       <div className="comic-hero-socials"><span className="portfolio-availability"><i />Open to new opportunities</span><button onClick={onOpenResume}><FileText size={15} />View résumé</button></div>
     </div>
     <div className="portfolio-intro-strip"><p>A little craft.<br /><em>A lot of curiosity.</em></p><span>From expressive interfaces to real-time experiences, I build software that works beautifully — inside and out.</span><a href="#about" aria-label="More about me"><ArrowDown size={26} /></a></div>
-    <div className="comic-stats">{[['3.5+', 'Years of experience'], [String(PROJECT_SECTIONS.flatMap(s => s.items).length).padStart(2, '0'), 'Selected projects'], ['60 FPS', 'Rendering focus'], ['06', 'Connected disciplines']].map(([value,label],index) => <div key={label} className={`comic-stat accent-${index}`}><strong>{value}</strong><p>{label}</p></div>)}</div>
+    <div className="comic-stats">{[['3.11', 'Years of experience'], [String(PROJECT_SECTIONS.flatMap(s => s.items).length).padStart(2, '0'), 'Selected projects'], ['60 FPS', 'Rendering focus'], ['06', 'Connected disciplines']].map(([value,label],index) => <div key={label} className={`comic-stat accent-${index}`}><strong>{value}</strong><p>{label}</p></div>)}</div>
   </section>
 );

@@ -4,7 +4,7 @@ export const HERO_DATA = {
   name: "Sreeved V P",
   title: "Frontend Software Engineer · Hyderabad, India.",
   shortBio: "Software Engineer based in India. Crafting precise, scalable systems and robust architectures.",
-  fullBio: "With over 3.5 years of experience, I navigate the spectrum of frontend engineering—moving seamlessly from crafting precise, pixel-perfect user interfaces to orchestrating deployments with Kubernetes. My focus is on scalable architectures, performant rendering, and bridging the gap between elegant client-side code and robust infrastructure.",
+  fullBio: "With 3 years 11 months of experience, I navigate the spectrum of frontend engineering—moving seamlessly from crafting precise, pixel-perfect user interfaces to orchestrating deployments with Kubernetes. My focus is on scalable architectures, performant rendering, and bridging the gap between elegant client-side code and robust infrastructure.",
   secondaryBio: "Currently, I am exploring the intersection of distributed systems and modern web technologies, aiming to create tools that empower other developers and streamline complex workflows.",
   location: "Hyderabad, India",
   email: "sreevedvp@gmail.com",
@@ -199,12 +199,12 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
         id: "k8s-helm",
         title: "Kubernetes & Helm",
         description: "Managed K8s clusters utilizing Helm for deployments. Implemented robust secrets management and strict network policies for secure intra-cluster communication.",
-        tags: ["Kubernetes", "Helm", "Calico", "Vault", "Cloud Native"],
+        tags: ["Kubernetes", "Helm", "Calico", "Infisical", "Cloud Native"],
         architectureDetails: {
           challenge: "Ensuring zero-downtime rolling upgrades and secure container networking across multi-tenant production clusters.",
-          solution: "Standardized Helm charts with parameterized environment values, automated HashiCorp Vault secrets injection, and Calico egress/ingress network policies.",
+          solution: "Standardized Helm charts with parameterized environment values, automated Infisical secrets injection, and Calico egress/ingress network policies.",
           outcome: "Reliable blue-green deployments with zero configuration drift.",
-          technologies: ["Kubernetes (k8s)", "Helm 3", "HashiCorp Vault", "NetworkPolicies"],
+          technologies: ["Kubernetes (k8s)", "Helm 3", "Infisical", "NetworkPolicies"],
           metrics: ["99.99% Uptime", "Automated Secrets Rotation", "Declarative GitOps"]
         }
       },
@@ -261,7 +261,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
     company: "ATAI Labs",
     role: "FRONTEND ENGINEER",
-    period: "2021 — Present",
+    period: "Feb 2023 — Present",
     location: "Hyderabad, India",
     summary: "Spearheaded frontend architecture, real-time visualization engines, and micro-frontend monorepo platforms for high-throughput enterprise systems.",
     achievements: [

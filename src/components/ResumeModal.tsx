@@ -99,7 +99,7 @@ ${exp.achievements.map(a => `- ${a}`).join('\n')}`).join('\n\n')}
               <span>•</span>
               <span>Location: {HERO_DATA.location}</span>
               <span>•</span>
-              <span>Experience: 3.5+ Years</span>
+              <span>Experience: 3 years 11 months</span>
             </div>
           </div>
 
