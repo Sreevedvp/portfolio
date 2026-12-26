@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowUp, ArrowUpRight, MessageCircle, RotateCcw, Square, X } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Maximize2, MessageCircle, Minimize2, RotateCcw, Square, X } from 'lucide-react';
 import { useDialog } from '../hooks/useDialog';
 import { ChatMessage, ChatSource, conversationForRequest, sendChat } from '../services/chat';
 import { ChatText } from './ChatText';
@@ -13,6 +13,7 @@ export function PersonalChat({ isOpen, onOpen, onClose, hidden }: Props) {
   const [draft, setDraft] = useState('');
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const [full, setFull] = useState(false);
   const request = useRef<AbortController | null>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const transcript = useRef<HTMLDivElement>(null);
@@ -39,7 +40,7 @@ export function PersonalChat({ isOpen, onOpen, onClose, hidden }: Props) {
     if (!field) return;
     field.style.height = 'auto';
     field.style.height = `${field.scrollHeight}px`;
-  }, [draft, isOpen]);
+  }, [draft, isOpen, full]);
 
   async function send(question = draft) {
     const text = question.trim();
@@ -68,11 +69,12 @@ export function PersonalChat({ isOpen, onOpen, onClose, hidden }: Props) {
 
   return <>
     {!hidden && <button className="chat-launcher" aria-label="Ask about me" onClick={onOpen} aria-haspopup="dialog" aria-expanded={isOpen} aria-controls="personal-chat"><MessageCircle size={20} /><span>Ask about me</span></button>}
-    {isOpen && <div className="chat-backdrop" onClick={onClose}>
-      <div id="personal-chat" ref={panel} className="personal-chat" role="dialog" aria-modal="true" aria-labelledby="chat-title" tabIndex={-1} onClick={event => event.stopPropagation()}>
+    {isOpen && <div className={`chat-backdrop${full ? ' is-full' : ''}`} onClick={onClose}>
+      <div id="personal-chat" ref={panel} className={`personal-chat${full ? ' is-full' : ''}`} role="dialog" aria-modal="true" aria-labelledby="chat-title" tabIndex={-1} onClick={event => event.stopPropagation()}>
         <header className="chat-header">
           <div className="chat-heading"><h2 id="chat-title">Ask about Sreeved</h2><p>AI guide to his work</p></div>
           {started && <button className="chat-icon-button" disabled={!!pending} onClick={() => { setMessages([]); setDraft(''); setError(''); input.current?.focus(); }} aria-label="Start a new conversation" title="Start a new conversation"><RotateCcw size={17} /></button>}
+          <button className="chat-icon-button chat-expand" onClick={() => setFull(value => !value)} aria-label={full ? 'Exit full screen' : 'Full screen'} title={full ? 'Exit full screen' : 'Full screen'}>{full ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button>
           <button className="chat-icon-button" onClick={onClose} aria-label="Close chat" title="Close chat"><X size={20} /></button>
         </header>
         <div ref={transcript} className="chat-transcript" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions text">
