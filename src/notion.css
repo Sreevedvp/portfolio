@@ -760,18 +760,8 @@ body {
   border: 1px solid var(--text-primary);
 }
 
-.notion-portfolio .chat-avatar,
-.notion-portfolio .chat-send {
+.notion-portfolio .chat-send:not(:disabled) {
   color: var(--button-text);
-}
-
-.notion-portfolio .chat-heading h2 {
-  font-size: 19px;
-}
-
-.notion-portfolio .chat-welcome h3 {
-  font-size: 29px;
-  letter-spacing: -.04em;
 }
 
 .notion-portfolio .dialog-panel {
@@ -1179,8 +1169,7 @@ body {
     padding: 0;
   }
 
-  .notion-portfolio .chat-launcher>span,
-  .notion-portfolio .chat-launcher>svg:last-child {
+  .notion-portfolio .chat-launcher>span {
     display: none;
   }
 

@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, MessageCircle, Send, Sparkles, Square, Trash2, X } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowUp, ArrowUpRight, MessageCircle, RotateCcw, Square, X } from 'lucide-react';
 import { useDialog } from '../hooks/useDialog';
 import { ChatMessage, ChatSource, conversationForRequest, sendChat } from '../services/chat';
+import { ChatText } from './ChatText';
 
 type Entry = ChatMessage & { sources?: ChatSource[] };
 interface Props { isOpen: boolean; onOpen: () => void; onClose: () => void; hidden: boolean }
-const suggestions = ['Tell me about Sreeved', 'What has he built?', 'What are his strongest skills?'];
+const suggestions = ['What is he working on now?', 'What has he built?', 'What are his strongest skills?', 'When is he available?'];
 
 export function PersonalChat({ isOpen, onOpen, onClose, hidden }: Props) {
   const [messages, setMessages] = useState<Entry[]>([]);
@@ -14,56 +15,83 @@ export function PersonalChat({ isOpen, onOpen, onClose, hidden }: Props) {
   const [error, setError] = useState('');
   const request = useRef<AbortController | null>(null);
   const input = useRef<HTMLTextAreaElement>(null);
-  const end = useRef<HTMLDivElement>(null);
+  const transcript = useRef<HTMLDivElement>(null);
   const panel = useDialog(isOpen, onClose);
 
   useEffect(() => { if (!isOpen) request.current?.abort(); }, [isOpen]);
   useEffect(() => () => request.current?.abort(), []);
-  useEffect(() => { if (isOpen) end.current?.scrollIntoView({ block: 'nearest' }); }, [messages, pending, error, isOpen]);
+
+  // Ready to type straight away, without popping up the keyboard on touch screens.
+  useEffect(() => { if (isOpen && window.matchMedia('(pointer: fine)').matches) input.current?.focus(); }, [isOpen]);
+
+  // Keep the latest question at the top of the view, so a long answer is read from its start.
+  useEffect(() => {
+    const box = transcript.current;
+    if (!isOpen || !box) return;
+    const questions = box.querySelectorAll<HTMLElement>('.chat-message.user');
+    const last = questions[questions.length - 1];
+    box.scrollTop = last ? last.offsetTop - 16 : 0;
+  }, [messages, pending, isOpen]);
+
+  // The box grows with the question; its maximum height is set in CSS.
+  useLayoutEffect(() => {
+    const field = input.current;
+    if (!field) return;
+    field.style.height = 'auto';
+    field.style.height = `${field.scrollHeight}px`;
+  }, [draft, isOpen]);
 
   async function send(question = draft) {
     const text = question.trim();
     if (!text || text.length > 1500 || request.current) return;
     const controller = new AbortController();
     request.current = controller;
-    setDraft(text); setPending(text); setError('');
+    setDraft(''); setPending(text); setError('');
+    const restore = () => setDraft(current => current.trim() ? current : text);
     const timeout = window.setTimeout(() => controller.abort('timeout'), 85000);
     try {
       const reply = await sendChat(conversationForRequest(messages, text), controller.signal);
-      if (controller.signal.aborted) return;
+      if (controller.signal.aborted) { restore(); return; }
       setMessages(previous => [...previous, { role: 'user', content: text }, { role: 'assistant', content: reply.answer, sources: reply.sources }]);
-      setDraft('');
     } catch (failure) {
+      restore();
       if (controller.signal.reason === 'timeout') setError('The reply took too long. Your question is saved below; please try again.');
       else if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Something went wrong. Please try again.');
     } finally {
       window.clearTimeout(timeout);
       request.current = null; setPending(null);
-      input.current?.focus();
+      if (window.matchMedia('(pointer: fine)').matches) input.current?.focus();
     }
   }
 
+  const started = messages.length > 0 || pending !== null;
+
   return <>
-    {!hidden && <button className="chat-launcher" aria-label="Ask about me" onClick={onOpen} aria-haspopup="dialog" aria-expanded={isOpen} aria-controls="personal-chat"><MessageCircle size={21} /><span>Ask about me</span><Sparkles size={15} /></button>}
+    {!hidden && <button className="chat-launcher" aria-label="Ask about me" onClick={onOpen} aria-haspopup="dialog" aria-expanded={isOpen} aria-controls="personal-chat"><MessageCircle size={20} /><span>Ask about me</span></button>}
     {isOpen && <div className="chat-backdrop" onClick={onClose}>
       <div id="personal-chat" ref={panel} className="personal-chat" role="dialog" aria-modal="true" aria-labelledby="chat-title" tabIndex={-1} onClick={event => event.stopPropagation()}>
         <header className="chat-header">
-          <div className="chat-avatar" aria-hidden="true"><Sparkles size={23} /></div>
-          <div className="chat-heading"><h2 id="chat-title">Meet Sreeved.</h2><p>His work, in conversation.</p></div>
-          <button className="chat-icon-button" disabled={!!pending || !messages.length} onClick={() => { setMessages([]); setDraft(''); setError(''); input.current?.focus(); }} aria-label="Clear conversation" title="Clear conversation"><Trash2 size={17} /></button>
-          <button className="chat-icon-button" onClick={onClose} aria-label="Close chat"><X size={21} /></button>
+          <div className="chat-heading"><h2 id="chat-title">Ask about Sreeved</h2><p>AI guide to his work</p></div>
+          {started && <button className="chat-icon-button" disabled={!!pending} onClick={() => { setMessages([]); setDraft(''); setError(''); input.current?.focus(); }} aria-label="Start a new conversation" title="Start a new conversation"><RotateCcw size={17} /></button>}
+          <button className="chat-icon-button" onClick={onClose} aria-label="Close chat" title="Close chat"><X size={20} /></button>
         </header>
-        <div className="chat-transcript" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions text">
-          <div className="chat-welcome"><span className="chat-eyebrow">THE PERSON BEHIND THE PIXELS</span><h3>What would you<br />like to know?</h3><p>I’m Sreeved’s AI guide. Ask me about his projects, experience, skills, or writing.</p><div className="chat-suggestions">{suggestions.map(question => <button key={question} disabled={!!pending} onClick={() => void send(question)}>{question}<ArrowUpRight size={15} /></button>)}</div></div>
-          {messages.map((message, index) => <article key={index} className={`chat-message ${message.role}`}><span className="chat-speaker">{message.role === 'user' ? 'YOU' : 'AI GUIDE'}</span><p>{message.content}</p>{!!message.sources?.length && <details className="chat-sources"><summary>Retrieved sources · {message.sources.length}</summary><ul>{message.sources.map((source, i) => <li key={i}>{source.url ? <a href={source.url} target={source.url.startsWith('#') ? undefined : '_blank'} rel="noreferrer" onClick={() => { if (source.url?.startsWith('#')) onClose(); }}>{source.title}<ArrowUpRight size={13} /></a> : <span>{source.title}</span>}</li>)}</ul></details>}</article>)}
-          {pending && <><article className="chat-message user"><span className="chat-speaker">YOU</span><p>{pending}</p></article><p className="chat-thinking" role="status"><Sparkles size={16} />Looking through Sreeved’s notes…</p></>}
-          <div ref={end} />
+        <div ref={transcript} className="chat-transcript" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions text">
+          {!started && <div className="chat-welcome"><h3>What would you<br />like to know?</h3><p>Ask about his projects, experience, skills or writing.</p><div className="chat-suggestions">{suggestions.map(question => <button key={question} onClick={() => void send(question)}>{question}<ArrowUpRight size={15} /></button>)}</div></div>}
+          {messages.map((message, index) => <article key={index} className={`chat-message ${message.role}`}>
+            <span className="sr-only">{message.role === 'user' ? 'You asked:' : 'AI guide:'}</span>
+            {message.role === 'user' ? <p>{message.content}</p> : <ChatText text={message.content} />}
+            {!!message.sources?.length && <details className="chat-sources"><summary>Sources ({message.sources.length})</summary><ul>{message.sources.map((source, i) => <li key={i}>{source.url ? <a href={source.url} target={source.url.startsWith('#') ? undefined : '_blank'} rel="noreferrer" onClick={() => { if (source.url?.startsWith('#')) onClose(); }}><span>{source.title}</span><ArrowUpRight size={13} /></a> : <span>{source.title}</span>}</li>)}</ul></details>}
+          </article>)}
+          {pending && <><article className="chat-message user"><span className="sr-only">You asked:</span><p>{pending}</p></article><p className="chat-thinking" role="status"><span className="chat-dots" aria-hidden="true"><i /><i /><i /></span>Reading his notes</p></>}
         </div>
         <form className="chat-composer" onSubmit={event => { event.preventDefault(); void send(); }}>
           {error && <p className="chat-error" role="alert">{error}</p>}
           <label className="sr-only" htmlFor="chat-question">Ask about Sreeved</label>
-          <div className="chat-input-row"><textarea id="chat-question" ref={input} value={draft} onChange={event => setDraft(event.target.value)} maxLength={1500} rows={2} disabled={!!pending} placeholder="Ask about Sreeved…" onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(); } }} />{pending ? <button type="button" className="chat-send" onClick={() => request.current?.abort()} aria-label="Stop reply"><Square size={18} /></button> : <button type="submit" className="chat-send" disabled={!draft.trim()} aria-label="Send question"><Send size={19} /></button>}</div>
-          <p className="chat-disclosure">AI answers from portfolio notes may be incomplete. Messages are sent to AI services.</p>
+          <div className="chat-input-row">
+            <textarea id="chat-question" ref={input} value={draft} onChange={event => setDraft(event.target.value)} maxLength={1500} rows={1} placeholder="Type a question" aria-describedby="chat-disclosure" onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(); } }} />
+            {pending ? <button type="button" className="chat-send" onClick={() => request.current?.abort()} aria-label="Stop reply" title="Stop reply"><Square size={14} fill="currentColor" /></button> : <button type="submit" className="chat-send" disabled={!draft.trim()} aria-label="Send question" title="Send question"><ArrowUp size={19} /></button>}
+          </div>
+          <p id="chat-disclosure" className="chat-disclosure">AI can make mistakes. Messages are sent to AI services.</p>
         </form>
       </div>
     </div>}
