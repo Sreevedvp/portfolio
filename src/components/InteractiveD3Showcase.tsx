@@ -129,7 +129,7 @@ const KNOWLEDGE_GRAPH_DATA: {
       },
       {
         label: 'Axum REST Services',
-        metric: '100k req/s Throughput',
+        metric: '<1ms P99 Latency',
         description: 'Constructed low-latency microservices with Axum router, zero-copy deserialization, and lock-free data structures.',
         tags: ['Axum', 'Serde', 'Zero-Copy', 'DashMap'],
       },
@@ -177,9 +177,9 @@ const KNOWLEDGE_GRAPH_DATA: {
     nodes: [
       {
         label: 'AWS Platform',
-        metric: 'One-Tap Deployments',
-        description: 'Self-managed Kubernetes on AWS EC2 with infrastructure as code, so product teams can deploy on their own.',
-        tags: ['AWS EC2', 'Infrastructure as Code', 'OIDC', 'Self-Service'],
+        metric: '30s–2min Deployments',
+        description: 'Self-managed Kubernetes on AWS EC2 with Terraform, so product teams can deploy on their own.',
+        tags: ['AWS EC2', 'Terraform', 'OIDC', 'Self-Service'],
       },
       {
         label: 'Kubernetes (K8s)',

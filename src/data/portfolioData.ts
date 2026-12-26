@@ -23,7 +23,7 @@ export const CORE_STACK_LIST = [
   "WebSocket-driven real-time systems",
   "Nx monorepos, Stencil.js (Web Components)",
   "Kubernetes, Helm, GitLab CI/CD",
-  "AWS (EC2), Infrastructure as Code, OIDC",
+  "AWS (EC2), Terraform, kubeadm, OIDC, Grafana",
   "Qdrant, ONNX, Playwright",
 ];
 
@@ -62,7 +62,7 @@ export const CORE_STACK_CATEGORIES: { title: string; subtitle: string; icon: str
     title: "Infra & DevOps",
     subtitle: "AWS, Kubernetes, Helm, GitLab",
     icon: "dns",
-    items: ["K8s Pod Orchestration", "Helm Charts", "GitLab CI/CD Approval Gates", "Docker", "Linux Profiling", "AWS EC2", "Infrastructure as Code", "OIDC Login"]
+    items: ["K8s Pod Orchestration", "Helm Charts", "GitLab CI/CD Approval Gates", "Docker", "Linux Profiling", "AWS EC2", "Terraform", "kubeadm", "Grafana", "OIDC Login"]
   }
 ];
 
@@ -187,7 +187,7 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
           solution: "Built an async microservice in Rust utilizing Tokio multi-threaded runtime, Axum router, zero-copy deserialization, and lock-free ring buffers.",
           outcome: "Sub-millisecond P99 response times and zero garbage collection pauses.",
           technologies: ["Rust", "Tokio", "Axum", "Serde", "DashMap"],
-          metrics: ["<1ms P99 Latency", "Zero GC Pauses", "100k req/s Throughput"]
+          metrics: ["<1ms P99 Latency", "Zero GC Pauses"]
         }
       }
     ]
@@ -199,14 +199,14 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
       {
         id: "platform-aws",
         title: "Self-Service Platform on AWS",
-        description: "Built a platform on AWS where product owners deploy on their own: self-managed Kubernetes on EC2, infrastructure as code, and one-tap infrastructure and deployments.",
-        tags: ["AWS", "Kubernetes", "Infrastructure as Code", "Helm", "OIDC"],
+        description: "Built a platform on AWS where product owners deploy on their own: self-managed Kubernetes on EC2, infrastructure as code with Terraform, and one-tap infrastructure and deployments.",
+        tags: ["AWS", "Kubernetes", "Terraform", "Helm", "OIDC"],
         architectureDetails: {
           challenge: "Giving each product team a way to deploy independently, while avoiding the cost of a managed Amazon EKS cluster.",
-          solution: "Ran Kubernetes directly on AWS EC2 and defined the infrastructure as code, so it can be set up in one tap. Architected Helm charts structured around teams, added OIDC login, and built one-tap deployments.",
-          outcome: "Product owners can deploy their own services. Infrastructure usage is analysed regularly, with resources scaled up or cut down as needed.",
-          technologies: ["AWS EC2", "Kubernetes", "Helm", "Infrastructure as Code", "OIDC"],
-          metrics: ["One-Tap Deployments", "One-Tap Infrastructure", "Team-Owned Releases"]
+          solution: "Ran Kubernetes directly on AWS EC2 with kubeadm (1 control plane node and 3 worker nodes, one for storage) and defined the infrastructure in Terraform, so it can be set up in one tap. Architected Helm charts structured around teams, added OIDC login, and built one-tap deployments.",
+          outcome: "Three teams deploy on their own. A full setup takes about 30 minutes, and each deployment after that 30 seconds to 2 minutes. Usage is monitored with Grafana and Headlamp, with resources scaled up or cut down as needed.",
+          technologies: ["AWS EC2", "Kubernetes", "kubeadm", "Terraform", "Helm", "OIDC", "Grafana", "Headlamp"],
+          metrics: ["30s–2min Deployments", "30min Full Setup", "3 Self-Service Teams"]
         }
       },
       {
@@ -279,13 +279,13 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     location: "Hyderabad, India",
     summary: "Moved into platform engineering, building the AWS and Kubernetes foundations that let product teams deploy on their own.",
     achievements: [
-      "Deployed and ran Kubernetes on AWS EC2, choosing a self-managed cluster over Amazon EKS to keep costs down.",
-      "Defined infrastructure as code, with one-tap infrastructure setup and one-tap deployments.",
-      "Architected Helm deployments structured around teams, so each product owner can deploy independently.",
+      "Deployed and ran Kubernetes on AWS EC2 with kubeadm, choosing a self-managed cluster over Amazon EKS to keep costs down.",
+      "Defined infrastructure as code with Terraform: about 30 minutes for a full setup, then 30 seconds to 2 minutes per deployment.",
+      "Architected Helm deployments structured around teams, so three teams can deploy independently.",
       "Set up OIDC login.",
-      "Analysed infrastructure usage, cutting or increasing resources as necessary."
+      "Monitored the platform with Grafana and Headlamp, cutting or increasing resources as necessary."
     ],
-    skills: ["AWS", "EC2", "Kubernetes", "Helm", "Infrastructure as Code", "OIDC", "Cost Optimization"]
+    skills: ["AWS", "EC2", "Kubernetes", "Helm", "Terraform", "kubeadm", "OIDC", "Grafana", "Cost Optimization"]
   },
   {
     company: "ATAI Labs",

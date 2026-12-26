@@ -4,11 +4,11 @@ import { useDialog } from '../hooks/useDialog';
 import { ChatMessage, ChatSource, conversationForRequest, sendChat } from '../services/chat';
 import { ChatText } from './ChatText';
 
-type Entry = ChatMessage & { sources?: ChatSource[] };
-interface Props { isOpen: boolean; onOpen: () => void; onClose: () => void; hidden: boolean }
+type Entry = ChatMessage & { sources?: ChatSource[]; contact?: boolean };
+interface Props { isOpen: boolean; onOpen: () => void; onClose: () => void; onContact: () => void; hidden: boolean }
 const suggestions = ['What is he working on now?', 'What has he built?', 'What are his strongest skills?', 'When is he available?'];
 
-export function PersonalChat({ isOpen, onOpen, onClose, hidden }: Props) {
+export function PersonalChat({ isOpen, onOpen, onClose, onContact, hidden }: Props) {
   const [messages, setMessages] = useState<Entry[]>([]);
   const [draft, setDraft] = useState('');
   const [pending, setPending] = useState<string | null>(null);
@@ -53,7 +53,7 @@ export function PersonalChat({ isOpen, onOpen, onClose, hidden }: Props) {
     try {
       const reply = await sendChat(conversationForRequest(messages, text), controller.signal);
       if (controller.signal.aborted) { restore(); return; }
-      setMessages(previous => [...previous, { role: 'user', content: text }, { role: 'assistant', content: reply.answer, sources: reply.sources }]);
+      setMessages(previous => [...previous, { role: 'user', content: text }, { role: 'assistant', content: reply.answer, sources: reply.sources, contact: reply.contact }]);
     } catch (failure) {
       restore();
       if (controller.signal.reason === 'timeout') setError('The reply took too long. Your question is saved below; please try again.');
@@ -82,6 +82,7 @@ export function PersonalChat({ isOpen, onOpen, onClose, hidden }: Props) {
           {messages.map((message, index) => <article key={index} className={`chat-message ${message.role}`}>
             <span className="sr-only">{message.role === 'user' ? 'You asked:' : 'AI guide:'}</span>
             {message.role === 'user' ? <p>{message.content}</p> : <ChatText text={message.content} />}
+            {message.contact && <button type="button" className="chat-contact" onClick={onContact}>Let’s talk<ArrowUpRight size={15} /></button>}
             {!!message.sources?.length && <details className="chat-sources"><summary>Sources ({message.sources.length})</summary><ul>{message.sources.map((source, i) => <li key={i}>{source.url ? <a href={source.url} target={source.url.startsWith('#') ? undefined : '_blank'} rel="noreferrer" onClick={() => { if (source.url?.startsWith('#')) onClose(); }}><span>{source.title}</span><ArrowUpRight size={13} /></a> : <span>{source.title}</span>}</li>)}</ul></details>}
           </article>)}
           {pending && <><article className="chat-message user"><span className="sr-only">You asked:</span><p>{pending}</p></article><p className="chat-thinking" role="status"><span className="chat-dots" aria-hidden="true"><i /><i /><i /></span>Reading his notes</p></>}

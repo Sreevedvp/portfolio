@@ -5,6 +5,11 @@
         "url": "#hero"
     },
     {
+        "title": "Roles, work location and salary",
+        "url": "#hero",
+        "text": "Roles Sreeved V P is looking for: Platform Engineer, DevOps Engineer, Frontend Engineer, Full-Stack Engineer, AI Engineer and Forward Deployed Engineer. He is open to all of them. Work arrangement: remote, hybrid or in-office. Office locations: Hyderabad and Kochi. Salary, compensation and CTC expectations: he prefers to discuss these directly, through the Let's talk button on this portfolio."
+    },
+    {
         "title": "Certifications",
         "text": "FastAPI certification, 100 Days of Rust, and AI Engineer Core certification.",
         "url": "#about"
@@ -16,8 +21,13 @@
     },
     {
         "title": "Platform Engineering Experience (AWS, Kubernetes, IaC)",
-        "text": "What Sreeved V P is working on now: his current main focus at ATAI Labs is platform engineering. As of December 2026 he had been doing it for about 8 months, as part of his overall experience. Kubernetes on AWS: deploys and runs Kubernetes on AWS EC2 instances rather than Amazon EKS, because EKS was more expensive. Infrastructure as code (IaC): defines the infrastructure as code, with one-tap infrastructure setup. Deployments: built one-tap deployment. Helm: architected the deployment Helm charts and structured them around teams, so each product owner can deploy on their own. Login: set up OIDC login. Cost and capacity: analyses the infrastructure and cuts down or increases resources as necessary.",
+        "text": "What Sreeved V P is working on now: platform engineering at ATAI Labs takes up most of his time. As of December 2026 he had been doing it for about 8 months, as part of his overall experience. He still holds his frontend role too, and expects to do more frontend work again when the platform work leaves him time. Kubernetes on AWS: he runs self-managed Kubernetes on AWS EC2, set up with kubeadm, rather than Amazon EKS, because EKS was more expensive. The cluster has 1 control plane node and 3 worker nodes, one of them for storage. Infrastructure as code (IaC): Terraform, with one-tap infrastructure setup. Helm: he architected the deployment charts and structured them around teams, so each product owner can deploy on their own. 3 teams use the platform. Login: OIDC.",
         "url": "#experience"
+    },
+    {
+        "title": "Platform engineering: deployment times, monitoring and incidents",
+        "url": "#experience",
+        "text": "Deployment speed on the platform Sreeved V P built at ATAI Labs: a full end-to-end setup takes about 30 minutes, and each deployment after that takes between 30 seconds and 2 minutes. Monitoring and tools: Grafana and Headlamp for monitoring, and pgAdmin for the databases. Outages and incidents: the platform has not had an outage so far (as of December 2026). The closest was a time when too few resources had been provisioned. A Grafana alert flagged it, and more resources were provisioned. Cost and capacity: he analyses the infrastructure and cuts down or increases resources as necessary."
     },
     {
         "title": "DevOps: Kubernetes/Helm Infrastructure Project",
@@ -111,7 +121,7 @@
     },
     {
         "title": "Skills, tech stack and role fit",
-        "text": "Sreeved V P is a AI-focused, frontend-leaning Full-Stack Software Engineer whose main focus since 2026 has been platform engineering, 3 years 11 months of experience, based in Hyderabad, India, available from 1 February 2027 and open to roles such as Frontend Engineer, Senior Frontend Engineer, Full-Stack Engineer, and AI Engineer. He builds scalable web and mobile applications and delivers modular, reusable code in fast-paced startup environments. Core frontend stack: Angular (v14-22, standalone components, Signals, NgRx, RxJS, Angular Material, Material Design 3), React.js, React Native (Expo), Next.js, TanStack Query and TanStack Start, Redux, Zustand, React Hook Form, TypeScript, JavaScript, Stencil.js (Web Components), microfrontend architecture, UX libraries, and Nx monorepo tooling. Data visualization: D3.js (SVG, real-time WebSocket-driven rendering, animation systems) and Three.js (WebGL, 3D digital twins, instance-based rendering). Backend and systems: Python, FastAPI, Django, Rust (Axum, Tokio), Kotlin. AI / GenAI: Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP), LLM API integration and prompt engineering, agentic workflows, local LLM tooling (Ollama, Hermes agent), and using Claude Code and similar generative AI tools inside a professional engineering workflow. Platform engineering, DevOps and infrastructure: AWS (EC2), self-managed Kubernetes on EC2, infrastructure as code (IaC), one-tap deployments, OIDC login, infrastructure cost optimization, Kubernetes, Helm, Docker, GitLab CI/CD (including OIDC keyless authentication), Infisical secrets management, Kubernetes NetworkPolicy, and n8n workflow automation. Cross-cutting engineering strengths: real-time systems (WebSockets, Server-Sent Events), performance optimization and memory-leak debugging, component architecture and reusable UI/library design, and CI/CD pipeline design.",
+        "text": "Sreeved V P is an AI-focused, frontend-leaning Full-Stack Software Engineer whose main focus since 2026 has been platform engineering, with 3 years 11 months of experience, based in Hyderabad, India, available from 1 February 2027 and open to Platform Engineer, DevOps Engineer, Frontend Engineer, Senior Frontend Engineer, Full-Stack Engineer, AI Engineer and Forward Deployed Engineer roles. He builds scalable web and mobile applications and delivers modular, reusable code in fast-paced startup environments. Core frontend stack: Angular (v14-22, standalone components, Signals, NgRx, RxJS, Angular Material, Material Design 3), React.js, React Native (Expo), Next.js, TanStack Query and TanStack Start, Redux, Zustand, React Hook Form, TypeScript, JavaScript, Stencil.js (Web Components), microfrontend architecture, UX libraries, and Nx monorepo tooling. Data visualization: D3.js (SVG, real-time WebSocket-driven rendering, animation systems) and Three.js (WebGL, 3D digital twins, instance-based rendering). Backend and systems: Python, FastAPI, Django, Rust (Axum, Tokio), Kotlin. AI / GenAI: Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP), LLM API integration and prompt engineering, agentic workflows, local LLM tooling (Ollama, Hermes agent), and using Claude Code and similar generative AI tools inside a professional engineering workflow. Platform engineering, DevOps and infrastructure: AWS (EC2), self-managed Kubernetes on EC2, infrastructure as code (IaC) with Terraform, kubeadm, Grafana and Headlamp monitoring, one-tap deployments, OIDC login, infrastructure cost optimization, Kubernetes, Helm, Docker, GitLab CI/CD (including OIDC keyless authentication), Infisical secrets management, Kubernetes NetworkPolicy, and n8n workflow automation. Cross-cutting engineering strengths: real-time systems (WebSockets, Server-Sent Events), performance optimization and memory-leak debugging, component architecture and reusable UI/library design, and CI/CD pipeline design.",
         "url": "#stack"
     },
     {
@@ -128,5 +138,30 @@
         "title": "Hobbies and Languages",
         "text": "Hobbies include technical blogging, open source contribution, and algorithmic problem solving. Speaks English, Hindi, and Malayalam.",
         "url": "#about"
+    },
+    {
+        "title": "Proudest project: yard map creation module",
+        "url": "#work",
+        "text": "The project Sreeved V P is most proud of is the map creation module for the yard project at ATAI Labs. He is proud of it because it is so generic: the architecture was good enough to support every requirement thrown at it."
+    },
+    {
+        "title": "Hardest technical problem: Webpack module failure",
+        "url": "#experience",
+        "text": "The hardest technical problem Sreeved V P has faced: one day a Webpack module suddenly stopped working, which stalled all deployments. The issue was raised with the Webpack team, and in the meantime he and his team overrode the package so that it worked as intended and deployments could continue."
+    },
+    {
+        "title": "Teamwork, ownership and mentoring",
+        "url": "#experience",
+        "text": "Sreeved V P works in a team of about 4 to 7 people, including the manager, and is solely responsible for his own codebases. He has mentored junior developers, giving them the materials they need to learn and adapt to the team's coding practices and design patterns."
+    },
+    {
+        "title": "A mistake and what he learned",
+        "url": "#about",
+        "text": "A mistake Sreeved V P learned from: he once started work without planning it properly and had to redo it entirely. Since then he does sufficient research and development (R&D) before writing a single line of code."
+    },
+    {
+        "title": "Current learning, compliance work and career goals",
+        "url": "#about",
+        "text": "What Sreeved V P is learning now: Rust, in his free time. Security and compliance: he has invested a lot of time in work to make his team's application compliant with CERT-In requirements and ISO standards. Career goals: in 2 to 3 years he wants to lead a team and more developers, and he believes he can mentor them well."
     }
 ]

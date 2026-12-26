@@ -1,6 +1,6 @@
 export interface ChatMessage { role: 'user' | 'assistant'; content: string }
 export interface ChatSource { title: string; url?: string }
-export interface ChatReply { answer: string; sources: ChatSource[] }
+export interface ChatReply { answer: string; sources: ChatSource[]; contact?: boolean }
 
 export function conversationForRequest(history: ChatMessage[], question: string): ChatMessage[] {
   const recent = history.slice(-10).map(({ role, content }) => ({ role, content }));
@@ -34,5 +34,5 @@ export async function sendChat(messages: ChatMessage[], signal: AbortSignal, end
   if (!response.ok) throw new Error(response.status === 503 ? 'The AI guide is unavailable or still being set up. Please try again later.' : 'The message could not be sent. Try a shorter question.');
   const body = await response.json();
   if (typeof body?.answer !== 'string' || !body.answer.trim() || !Array.isArray(body.sources)) throw new Error('The AI guide returned an incomplete reply. Please try again.');
-  return { answer: body.answer, sources: body.sources.filter(safeSource).slice(0, 6) };
+  return { answer: body.answer, sources: body.sources.filter(safeSource).slice(0, 6), ...(body.contact === true ? { contact: true } : {}) };
 }

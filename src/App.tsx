@@ -150,7 +150,7 @@ export default function App() {
       />
 
       {/* Command Palette (⌘K) */}
-      <PersonalChat isOpen={isChatOpen} onOpen={() => setIsChatOpen(true)} onClose={() => setIsChatOpen(false)} hidden={isResumeOpen || isContactOpen || !!selectedProject || !!selectedArticle || isPaletteOpen} />
+      <PersonalChat isOpen={isChatOpen} onOpen={() => setIsChatOpen(true)} onClose={() => setIsChatOpen(false)} onContact={() => { setIsChatOpen(false); setIsContactOpen(true); }} hidden={isResumeOpen || isContactOpen || !!selectedProject || !!selectedArticle || isPaletteOpen} />
       <CommandPalette
         articles={medium.articles}
         onSelectProject={setSelectedProject}
