@@ -176,6 +176,12 @@ const KNOWLEDGE_GRAPH_DATA: {
     cluster: 4,
     nodes: [
       {
+        label: 'AWS Platform',
+        metric: 'One-Tap Deployments',
+        description: 'Self-managed Kubernetes on AWS EC2 with infrastructure as code, so product teams can deploy on their own.',
+        tags: ['AWS EC2', 'Infrastructure as Code', 'OIDC', 'Self-Service'],
+      },
+      {
         label: 'Kubernetes (K8s)',
         metric: '99.99% Uptime Production',
         description: 'Managed production container pods, ingress controllers, and intra-cluster security policies.',

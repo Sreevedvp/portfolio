@@ -4,7 +4,7 @@ export const HERO_DATA = {
   name: "Sreeved V P",
   title: "Frontend Software Engineer · Hyderabad, India.",
   shortBio: "Software Engineer based in India. Crafting precise, scalable systems and robust architectures.",
-  fullBio: "With 3 years 11 months of experience, I navigate the spectrum of frontend engineering—moving seamlessly from crafting precise, pixel-perfect user interfaces to orchestrating deployments with Kubernetes. My focus is on scalable architectures, performant rendering, and bridging the gap between elegant client-side code and robust infrastructure.",
+  fullBio: "With 3 years 11 months of experience, I navigate the spectrum of frontend engineering—moving seamlessly from crafting precise, pixel-perfect user interfaces to orchestrating deployments with Kubernetes. My focus is on scalable architectures, performant rendering, and bridging the gap between elegant client-side code and robust infrastructure. Most recently, I have been working in platform engineering: Kubernetes on AWS, infrastructure as code, and one-tap deployments that product teams can run themselves.",
   secondaryBio: "Currently, I am exploring the intersection of distributed systems and modern web technologies, aiming to create tools that empower other developers and streamline complex workflows.",
   location: "Hyderabad, India",
   email: "sreevedvp@gmail.com",
@@ -23,6 +23,7 @@ export const CORE_STACK_LIST = [
   "WebSocket-driven real-time systems",
   "Nx monorepos, Stencil.js (Web Components)",
   "Kubernetes, Helm, GitLab CI/CD",
+  "AWS (EC2), Infrastructure as Code, OIDC",
   "Qdrant, ONNX, Playwright",
 ];
 
@@ -59,9 +60,9 @@ export const CORE_STACK_CATEGORIES: { title: string; subtitle: string; icon: str
   },
   {
     title: "Infra & DevOps",
-    subtitle: "GitLab, Kubernetes, Helm",
+    subtitle: "AWS, Kubernetes, Helm, GitLab",
     icon: "dns",
-    items: ["K8s Pod Orchestration", "Helm Charts", "GitLab CI/CD Approval Gates", "Docker", "Linux Profiling"]
+    items: ["K8s Pod Orchestration", "Helm Charts", "GitLab CI/CD Approval Gates", "Docker", "Linux Profiling", "AWS EC2", "Infrastructure as Code", "OIDC Login"]
   }
 ];
 
@@ -196,6 +197,19 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
     title: "Infrastructure & DevOps",
     items: [
       {
+        id: "platform-aws",
+        title: "Self-Service Platform on AWS",
+        description: "Built a platform on AWS where product owners deploy on their own: self-managed Kubernetes on EC2, infrastructure as code, and one-tap infrastructure and deployments.",
+        tags: ["AWS", "Kubernetes", "Infrastructure as Code", "Helm", "OIDC"],
+        architectureDetails: {
+          challenge: "Giving each product team a way to deploy independently, while avoiding the cost of a managed Amazon EKS cluster.",
+          solution: "Ran Kubernetes directly on AWS EC2 and defined the infrastructure as code, so it can be set up in one tap. Architected Helm charts structured around teams, added OIDC login, and built one-tap deployments.",
+          outcome: "Product owners can deploy their own services. Infrastructure usage is analysed regularly, with resources scaled up or cut down as needed.",
+          technologies: ["AWS EC2", "Kubernetes", "Helm", "Infrastructure as Code", "OIDC"],
+          metrics: ["One-Tap Deployments", "One-Tap Infrastructure", "Team-Owned Releases"]
+        }
+      },
+      {
         id: "k8s-helm",
         title: "Kubernetes & Helm",
         description: "Managed K8s clusters utilizing Helm for deployments. Implemented robust secrets management and strict network policies for secure intra-cluster communication.",
@@ -258,6 +272,21 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
 ];
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
+  {
+    company: "ATAI Labs",
+    role: "PLATFORM ENGINEERING",
+    period: "2026 — Present",
+    location: "Hyderabad, India",
+    summary: "Moved into platform engineering, building the AWS and Kubernetes foundations that let product teams deploy on their own.",
+    achievements: [
+      "Deployed and ran Kubernetes on AWS EC2, choosing a self-managed cluster over Amazon EKS to keep costs down.",
+      "Defined infrastructure as code, with one-tap infrastructure setup and one-tap deployments.",
+      "Architected Helm deployments structured around teams, so each product owner can deploy independently.",
+      "Set up OIDC login.",
+      "Analysed infrastructure usage, cutting or increasing resources as necessary."
+    ],
+    skills: ["AWS", "EC2", "Kubernetes", "Helm", "Infrastructure as Code", "OIDC", "Cost Optimization"]
+  },
   {
     company: "ATAI Labs",
     role: "FRONTEND ENGINEER",

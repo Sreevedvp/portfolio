@@ -4,7 +4,7 @@ import { ProjectItem } from '../types';
 import { ArrowUpRight, ArrowRight, Layers, Box, GitBranch, Terminal } from 'lucide-react';
 
 interface ProjectsWorkProps { onSelectProject: (project: ProjectItem) => void; }
-const featuredIds = ['angular-mfe', 'd3-three-engine', 'rust-retrieval', 'k8s-helm'];
+const featuredIds = ['angular-mfe', 'd3-three-engine', 'rust-retrieval', 'platform-aws'];
 const projects = PROJECT_SECTIONS.flatMap(section => section.items);
 
 function ProjectVisual({ index }: { index: number }) {
