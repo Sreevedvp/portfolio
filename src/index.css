@@ -52,6 +52,9 @@
 /* One ring around the whole field. The site-wide outline would box in only the text. */
 .chat-input-row:has(textarea:focus) { border-color: var(--accent-primary); box-shadow: 0 0 0 1px var(--accent-primary); }
 .notion-portfolio .chat-input-row textarea:focus-visible { outline: none; }
+/* Read-only while a reply is on its way, so focus is kept; only the stop button stays active. */
+.chat-input-row.is-waiting, .chat-input-row.is-waiting:has(textarea:focus) { border-color: var(--border-color); box-shadow: none; background: var(--bg-secondary); cursor: not-allowed; }
+.chat-input-row.is-waiting textarea { cursor: not-allowed; caret-color: transparent; }
 .chat-input-row textarea { flex: 1; min-width: 0; min-height: 40px; max-height: 136px; resize: none; overflow-y: auto; padding: .5rem .25rem .5rem .6rem; font: inherit; font-size: 1rem; line-height: 1.5; background: transparent; }
 .chat-input-row textarea::placeholder { color: var(--text-muted); opacity: 1; }
 .chat-send { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 2px; background: var(--accent-secondary); cursor: pointer; }

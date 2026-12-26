@@ -87,9 +87,9 @@ export function PersonalChat({ isOpen, onOpen, onClose, hidden }: Props) {
         <form className="chat-composer" onSubmit={event => { event.preventDefault(); void send(); }}>
           {error && <p className="chat-error" role="alert">{error}</p>}
           <label className="sr-only" htmlFor="chat-question">Ask about Sreeved</label>
-          <div className="chat-input-row">
-            <textarea id="chat-question" ref={input} value={draft} onChange={event => setDraft(event.target.value)} maxLength={1500} rows={1} placeholder="Type a question" aria-describedby="chat-disclosure" onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(); } }} />
-            {pending ? <button type="button" className="chat-send" onClick={() => request.current?.abort()} aria-label="Stop reply" title="Stop reply"><Square size={14} fill="currentColor" /></button> : <button type="submit" className="chat-send" disabled={!draft.trim()} aria-label="Send question" title="Send question"><ArrowUp size={19} /></button>}
+          <div className={`chat-input-row${pending ? ' is-waiting' : ''}`}>
+            <textarea id="chat-question" ref={input} value={draft} onChange={event => setDraft(event.target.value)} maxLength={1500} rows={1} readOnly={!!pending} aria-disabled={!!pending} placeholder={pending ? 'Waiting for the answer…' : 'Type a question'} aria-describedby="chat-disclosure" onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(); } }} />
+            {pending ? <button key="stop" type="button" className="chat-send" onClick={() => request.current?.abort()} aria-label="Stop reply" title="Stop reply"><Square size={14} fill="currentColor" /></button> : <button key="send" type="submit" className="chat-send" disabled={!draft.trim()} aria-label="Send question" title="Send question"><ArrowUp size={19} /></button>}
           </div>
           <p id="chat-disclosure" className="chat-disclosure">AI can make mistakes. Messages are sent to AI services.</p>
         </form>
